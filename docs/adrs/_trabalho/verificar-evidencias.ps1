@@ -34,7 +34,10 @@ $Excecoes = @(
     'withoutGlobalScopes',
     'DB::table',
     'verificar-evidencias.ps1',
-    'tymon/jwt-auth'
+    'tymon/jwt-auth',
+    'sentry/sentry-laravel',
+    'league/flysystem-aws-s3-v3',
+    'adobe/s3mock:4.7.0'
 )
 
 function Get-ArquivosAlvo {
@@ -117,7 +120,12 @@ $caminhosVistos = New-Object System.Collections.Generic.HashSet[string]
 
 foreach ($arquivo in $arquivos) {
     Write-Output "=== $($arquivo.FullName) ==="
-    $conteudo = Get-Content -Path $arquivo.FullName -Raw
+    $conteudo = Get-Content -Path $arquivo.FullName -Raw -Encoding UTF8
+    # Blocos cercados por tres crases (``` ... ```, diagramas ASCII, mermaid,
+    # exemplos de prompt) nao sao citacao de evidencia; removidos antes do
+    # regex de crase simples, senao o par mais proximo de crases do bloco
+    # cercado e' lido como uma unica citacao gigante.
+    $conteudo = [regex]::Replace($conteudo, '(?s)```.*?```', '')
 
     $matches = [regex]::Matches($conteudo, '`([^`]+)`')
     foreach ($m in $matches) {
