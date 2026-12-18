@@ -1,0 +1,164 @@
+﻿c5c258b|2019-04-01|Rafael Lima|projeto inicial (laravel 5.8)
+92b00f0|2019-04-01|Rafael Lima|remove frontend do skeleton, vamos de blade puro
+9657955|2019-04-03|Rafael Lima|config pt-br e timezone de sp
+5a498bb|2019-04-04|Juliana Prado|layout base do painel
+4cef92a|2019-04-08|Rafael Lima|login do painel
+8859caf|2019-04-10|Juliana Prado|cadastro de profissionais e servicos
+97b8ad5|2019-04-12|Juliana Prado|disponibilidade dos profissinais
+f29ed12|2019-04-16|Rafael Lima|pacientes: cadastro e listagem
+fb963ec|2019-04-18|Juliana Prado|agenda do dia (wip)
+0c9512e|2019-04-23|Juliana Prado|agenda do dia funcionando + criar agendamento
+d747518|2019-04-25|Rafael Lima|php-cs-fixer no projeto
+a465cf8|2019-04-30|Juliana Prado|mudar status do agendamento
+3b304c1|2019-05-06|Rafael Lima|wip tenancy
+7a4da6a|2019-05-08|Rafael Lima|schema por clinica: migrations da clinica separadas e search_path no middleware
+797ec44|2019-05-10|Rafael Lima|comando tenants:migrate
+a9fcba1|2019-05-14|Juliana Prado|ajustes na agenda pra funcionar com o schema da clinica
+47031f4|2019-05-17|Rafael Lima|comando pra criar clinica nova (tenants:criar)
+04b0814|2019-05-22|Juliana Prado|testes basicos da agenda
+594b7f2|2019-05-28|Juliana Prado|bloqueios de agenda (ferias, folga)
+2187466|2019-06-04|Rafael Lima|lembrete de consulta por email
+33e9bfb|2019-06-07|Juliana Prado|upload de anexos no agendamento
+bb17563|2019-06-11|Juliana Prado|corrige validacao do horario de fim
+fd9a487|2019-06-14|Rafael Lima|documentação da arquitetura
+e97c959|2019-06-19|Juliana Prado|seed pra desenvolvimento
+48fa4b5|2019-06-25|Rafael Lima|script de deploy na vps
+d35a471|2019-06-28|Juliana Prado|ajustes de layout na agenda
+dd800dc|2019-07-03|Rafael Lima|atualiza doc de arquitetura
+4115d91|2019-07-05|Juliana Prado|nao mandar lembrete pra agendamento cancelado
+d8f40fb|2019-07-15|Juliana Prado|ficha do paciente com historico de consultas
+ec48c0a|2019-07-24|Rafael Lima|readme com setup local
+9f1bc34|2019-08-06|Juliana Prado|filtro por profissional na agenda
+abd9fdd|2019-08-20|Rafael Lima|log diario
+2bc64ae|2019-09-10|Rafael Lima|sentry
+136dc02|2019-09-18|Juliana Prado|testes do comando de lembrete
+21df2bb|2019-10-02|Juliana Prado|confirmacao antes de cancelar
+20ed8e7|2019-10-16|Juliana Prado|feriados bloqueiam a agenda
+6d40f5d|2019-11-05|Rafael Lima|tenants:migrate mostra progresso
+a0379fe|2019-11-20|Juliana Prado|corigindo paginacao de pacientes
+5f57d55|2019-12-10|Rafael Lima|upgrade pro laravel 6 + php 7.4
+607f9c8|2019-12-12|Juliana Prado|ajustes depois do upgrade (helpers de string)
+9a30a65|2020-01-15|Juliana Prado|feriados de 2020
+3d4d4ac|2020-02-04|Marcos Teixeira|atualiza readme do setup
+e4cf1d5|2020-02-12|Marcos Teixeira|redis e worker no docker-compose
+2fb26b9|2020-02-13|Marcos Teixeira|job de envio do lembrete
+d79772d|2020-02-17|Marcos Teixeira|lembretes:enviar vira lembretes:enfileirar
+6252025|2020-02-19|Marcos Teixeira|tabela de failed jobs
+8142e75|2020-02-27|Juliana Prado|evita lembrete duplicado na fila
+850b301|2020-03-10|Rafael Lima|interface de canal pros lembretes
+8aad430|2020-03-12|Marcos Teixeira|canal de sms (twilio)
+ecca671|2020-03-16|Marcos Teixeira|config dos lembretes no env
+e28ebbc|2020-03-24|Juliana Prado|teleconsulta: link no agendamento
+f6926c7|2020-03-26|Juliana Prado|mostra link da teleconsulta na agenda
+b753a26|2020-04-02|Marcos Teixeira|link da teleconsulta no lembrete
+81630eb|2020-04-15|Juliana Prado|busca de pacientes por nome
+4c4d6a8|2020-05-06|Marcos Teixeira|testes dos canais de lembrete
+8b34128|2020-05-20|Juliana Prado|bloqueio de varios dias de uma vez
+eb3dad3|2020-06-10|Rafael Lima|atualiza dependencias
+8e6ba6a|2020-07-08|Marcos Teixeira|canal log pros lembretes em dev
+7be1f5e|2020-08-12|Juliana Prado|navegacao entre dias na agenda wip
+873fa9f|2020-08-14|Juliana Prado|navegacao entre dias na agenda
+13eb367|2020-09-09|Marcos Teixeira|corrige telefone sem ddd no sms
+fc66a73|2020-10-07|Juliana Prado|status faltou e realizado
+6bf72e2|2020-11-04|Marcos Teixeira|ajustes no layout do painel
+827eee1|2020-12-02|Rafael Lima|tenants:migrate segue se um schema falhar
+2069974|2021-01-12|Rafael Lima|chore: upgrade para laravel 8 e php 8.0
+110855e|2021-01-14|Juliana Prado|fix: seeders e factories no formato do laravel 8
+dedbf7d|2021-02-09|Beatriz Nogueira|chore: ajusta ambiente local
+4381c6b|2021-03-02|Beatriz Nogueira|feat(api): instala sanctum
+e75f608|2021-03-04|Beatriz Nogueira|feat(api): login do paciente por token
+c1f87bc|2021-03-09|Beatriz Nogueira|feat(api): horários livres do profissional
+5d1b376|2021-03-11|Beatriz Nogueira|feat(api): agendamentos do paciente
+b267361|2021-03-17|Beatriz Nogueira|feat(api): cancelamento pelo app
+4f09b9c|2021-03-23|Beatriz Nogueira|test(api): endpoints da v1
+7be0a67|2021-04-06|Marcos Teixeira|fix(api): retorna 409 quando o horário já foi ocupado
+7e10085|2021-04-20|Juliana Prado|feat: senha do app na ficha do paciente
+69b2887|2021-05-11|Rafael Lima|chore: configuração para rodar atrás do load balancer
+cad4e26|2021-06-08|Thiago Fonseca|chore: remove script de deploy da vps
+d93c79b|2021-06-15|Thiago Fonseca|feat(infra): scheduler em contêiner próprio
+3f8c39d|2021-06-22|Thiago Fonseca|feat: rota de health check
+1cd87ff|2021-07-13|Beatriz Nogueira|feat(api): paginação na lista de agendamentos
+72295a3|2021-08-10|Thiago Fonseca|feat: disco s3 e serviço s3 local no compose
+1eec607|2021-08-11|Juliana Prado|feat: anexos no s3 com url temporária
+220dd2e|2021-08-12|Thiago Fonseca|chore: comando para migrar anexos locais para o s3
+4e96d46|2021-08-17|Thiago Fonseca|feat: sessões no redis
+6ac7756|2021-08-24|Juliana Prado|fix: content-type dos anexos
+e1f518b|2021-09-14|Marcos Teixeira|test: anexos com storage fake
+5da94bb|2021-10-05|Beatriz Nogueira|feat(api): dados do profissional e do serviço no agendamento
+9a0c509|2021-11-09|Juliana Prado|feat: cor por status na agenda
+70b1928|2021-12-07|Marcos Teixeira|chore: atualiza dependências
+ea99585|2022-01-18|Thiago Fonseca|chore(infra): postgres 13 no compose
+3c1ddda|2022-02-15|Marcos Teixeira|fix: valida dígitos do cpf no cadastro
+a00525b|2022-03-15|Beatriz Nogueira|fix(api): horários livres respeitam o fuso da clínica
+bc6e413|2022-04-11|Beatriz Nogueira|feat: convênio no agendamento
+a3612e0|2022-04-14|Thiago Fonseca|docs: postmortem do deploy de 12/04
+d2bbdab|2022-04-20|Juliana Prado|chore: tenants:migrate registra no log o tempo de cada schema
+1be1d22|2022-05-10|Rafael Lima|feat: criptografia de cpf e notas clínicas
+98ff77d|2022-05-12|Juliana Prado|feat: busca de paciente por cpf com hash
+1896d92|2022-05-17|Rafael Lima|chore: comando para criptografar dados existentes
+0b019de|2022-05-24|Marcos Teixeira|test: criptografia de campos e busca por cpf
+396964c|2022-06-07|Rafael Lima|feat: escopo global de tenant nos models
+e75b0d0|2022-06-08|Rafael Lima|feat: middleware IdentificarTenant
+08fab1a|2022-06-09|Marcos Teixeira|feat: tabelas da clínica no schema public com tenant_id
+f60eb60|2022-06-14|Rafael Lima|chore: comando para copiar os dados dos schemas
+f61f605|2022-06-21|Marcos Teixeira|test: isolamento entre clínicas
+827b1b7|2022-06-28|Rafael Lima|refactor: remove schema por clínica
+9356b12|2022-07-12|Beatriz Nogueira|fix(api): tenant identificado pelo dono do token
+d7a7363|2022-08-09|Thiago Fonseca|chore: remove comandos de migração já executados
+9cae2ef|2022-09-13|Rafael Lima|chore: upgrade para laravel 9 e php 8.1
+d83fcc2|2022-09-15|Thiago Fonseca|fix: ajustes para o flysystem 3
+8aad4ed|2022-10-04|Marcos Teixeira|feat: evento de mudança de status do agendamento
+9c5c3ab|2022-10-06|Marcos Teixeira|feat: listener registra mudanças de status no log
+81c9949|2022-11-08|Juliana Prado|fix: lembretes saindo 3h adiantados
+0ff7246|2022-11-22|Beatriz Nogueira|fix(api): horários livres respeitam bloqueios
+30f1859|2022-12-06|Marcos Teixeira|chore: atualiza dependências
+d179407|2023-01-10|Marcos Teixeira|chore: troca php-cs-fixer pelo pint
+97ab0bf|2023-01-10|Marcos Teixeira|style: aplica o pint em todo o código
+70931e1|2023-02-07|Beatriz Nogueira|fix(api): horários livres ignoram agendamentos cancelados
+6ed6dce|2023-03-14|Juliana Prado|feat: resumo do dia no topo da agenda
+3962b4f|2023-04-11|Thiago Fonseca|chore(infra): redis 7 e postgres 15
+a08461f|2023-05-16|Marcos Teixeira|feat: busca de pacientes com scout (poc)
+0494bd3|2023-05-16|Thiago Fonseca|chore: meilisearch no compose
+8629f57|2023-05-18|Marcos Teixeira|feat: indexa pacientes no meilisearch
+a9de541|2023-06-06|Marcos Teixeira|Revert "feat: indexa pacientes no meilisearch"
+307e564|2023-06-06|Marcos Teixeira|Revert "chore: meilisearch no compose"
+c99efbb|2023-06-06|Marcos Teixeira|Revert "feat: busca de pacientes com scout (poc)"
+40d1dc9|2023-07-11|Rafael Lima|chore: upgrade para laravel 10 e php 8.2
+9e96e89|2023-07-13|Beatriz Nogueira|fix: tipos de retorno depois do upgrade
+7af58ab|2023-08-08|Juliana Prado|feat: lista de espera
+9a2bd0e|2023-08-10|Juliana Prado|feat: tela da lista de espera no painel
+174d1ba|2023-09-05|Marcos Teixeira|feat: canal de whatsapp pela cloud api
+e1dc55f|2023-09-06|Beatriz Nogueira|feat: opt-in de whatsapp no cadastro do paciente
+16d93d2|2023-09-12|Marcos Teixeira|feat: whatsapp como canal principal com fallback para sms
+0e38e8f|2023-09-19|Marcos Teixeira|test: fallback dos canais de lembrete
+92c28b7|2023-10-17|Juliana Prado|fix: lista de espera ordenada por data de entrada
+3f24942|2023-11-14|Juliana Prado|feat: avisa a lista de espera quando um agendamento é cancelado
+5b4aca3|2023-12-05|Juliana Prado|chore: remove canal de e-mail dos lembretes
+09c6423|2024-01-16|Beatriz Nogueira|feat(api): reagendamento pelo app
+da7e7f6|2024-02-06|Marcos Teixeira|feat: comando de relatório de faltas
+c9c0c54|2024-02-08|Marcos Teixeira|feat: relatório de faltas por profissional
+83763e2|2024-03-12|Thiago Fonseca|chore: ajusta timeout, tries e backoff dos jobs
+6cffc93|2024-04-09|Beatriz Nogueira|test(api): reagendamento
+c83bd4a|2024-05-14|Rafael Lima|chore(infra): postgres 16
+9ca4b39|2024-06-11|Rafael Lima|chore: remove mailhog do compose
+d1d3c8e|2024-08-20|Camila Rocha|chore: ajusta .env.example
+e5cb391|2024-09-10|Camila Rocha|test: middleware de tenant
+4e03756|2024-09-24|Thiago Fonseca|chore(deps): sentry-laravel 4
+c982411|2024-10-08|Beatriz Nogueira|fix(api): 404 ao cancelar agendamento de outro paciente
+239b90b|2024-11-12|Thiago Fonseca|chore(infra): gzip no nginx
+db89af8|2024-12-03|Marcos Teixeira|fix: relatório de faltas contava cancelados
+e3b2252|2025-01-21|Camila Rocha|refactor: extrai disponibilidade da agenda para um serviço
+a09664a|2025-01-23|Camila Rocha|test: serviço de disponibilidade
+8cd4f7d|2025-02-18|Beatriz Nogueira|refactor(api): horários livres usam o serviço de disponibilidade
+eff7ee9|2025-03-11|Thiago Fonseca|chore(infra): entrypoint aguarda o postgres e roda migrations
+c068e49|2025-04-15|Marcos Teixeira|fix: lembrete para agendamento confirmado
+d6c4aec|2025-05-13|Camila Rocha|chore: seed com datas relativas ao dia
+9b91cf8|2025-06-10|Beatriz Nogueira|fix(api): rejeita data no passado na busca de horários
+23ac85a|2025-07-08|Thiago Fonseca|chore(infra): bucket criado na subida do s3 local
+034da54|2025-08-12|Marcos Teixeira|style: ajustes de layout no painel
+dafd64b|2025-09-16|Camila Rocha|docs: atualiza readme
+5bedfc9|2025-10-14|Thiago Fonseca|chore: testes usam o banco horalis_test
+989d7cc|2025-11-18|Camila Rocha|chore: imagens do compose com tag fixa
+c6caa5f|2026-10-09|Camila Rocha|docs: exporta conversas, atas e e-mails para contexto/
+683762f|2026-11-26|PierryMedeiros|docs: enunciado do desafio
+835f1b8|2026-12-18|Gabriel Augusto|chore(docs): estrutura de trabalho da arqueologia de decisoes
