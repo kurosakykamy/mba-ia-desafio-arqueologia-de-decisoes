@@ -6,3 +6,4 @@ Registro de toda afirmação feita por uma ferramenta de IA durante este trabalh
 
 | Data | Onde | O que a IA afirmou | Evidência que denunciou | Correção aplicada |
 |---|---|---|---|---|
+| 2026-12-18 | ADR-004 (anexos em disco local), seção Decisão | Citei `storage/app/anexos` entre crases como caminho de evidência, como se fosse um arquivo versionado no repositório | `verificar-evidencias.ps1` acusou `FALHA path storage/app/anexos (sem historico em main)`; `git log main --oneline -- storage/app/anexos` realmente volta vazio — é um diretório de runtime, excluído do versionamento pelo próprio `storage/app/.gitignore` (`*` com exceção de `public/`) | Removi as crases do caminho no corpo da ADR (deixou de ser uma citação de evidência) e mantive como evidência apenas `docs/ARQUITETURA.md:53-55`, que descreve esse mesmo mecanismo e está de fato versionado |
