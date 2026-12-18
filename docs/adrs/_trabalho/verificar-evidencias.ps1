@@ -33,7 +33,8 @@ $Excecoes = @(
     'POST /api/v1/auth/token',
     'withoutGlobalScopes',
     'DB::table',
-    'verificar-evidencias.ps1'
+    'verificar-evidencias.ps1',
+    'tymon/jwt-auth'
 )
 
 function Get-ArquivosAlvo {
