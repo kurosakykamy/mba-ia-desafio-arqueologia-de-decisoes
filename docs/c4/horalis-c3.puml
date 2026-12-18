@@ -1,0 +1,55 @@
+@startuml horalis-c3
+!include <C4/C4_Component>
+
+title Horalis — C3 (Componentes do container "Aplicação", estado atual)
+
+Container_Boundary(app, "Aplicação (Laravel 10 / PHP 8.2)") {
+    Component(controllersPainel, "Controllers do painel", "app/Http/Controllers/", "Agenda, Agendamento, Anexo, ListaEspera, Paciente, Profissional")
+    Component(controllersApi, "Controllers da API v1", "app/Http/Controllers/Api/V1/", "Auth, Agendamento, Horario")
+
+    Component(tenancy, "Tenancy", "app/Tenancy/", "IdentificarTenant, TenantContext, TenantScope — escopo global por tenant_id")
+    Component(disponibilidade, "Disponibilidade", "app/Agenda/", "Calcula horários livres do profissional; usado pelo painel e pela API")
+
+    Component(enfileirarLembretes, "EnfileirarLembretes", "app/Console/Commands/", "Seleciona agendamentos sem lembrete enviado e despacha um job por lembrete")
+    Component(jobLembrete, "EnviarLembreteAgendamento", "app/Jobs/", "Job de fila: monta a mensagem e aciona o canal de lembrete")
+    Component(canais, "FabricaDeCanais + CanalComFallback", "app/Lembretes/", "Abstração de canal de lembrete: tenta WhatsApp, cai para SMS")
+
+    Component(anexos, "ArmazenamentoAnexos", "app/Anexos/", "Grava anexo no S3 e gera URL pré-assinada de download")
+    Component(criptografia, "HashCpf", "app/Criptografia/", "Gera o HMAC-SHA256 do CPF usado na busca")
+
+    Component(eventos, "Eventos e Listeners", "app/Events/, app/Listeners/", "AgendamentoStatusAlterado; AvisarListaEspera, RegistrarMudancaDeStatus")
+    ComponentDb(models, "Models Eloquent", "app/Models/", "Agendamento, Paciente, Profissional, Servico, Tenant, User e demais")
+}
+
+ContainerDb(postgres, "Postgres", "PostgreSQL 16.15")
+ContainerQueue(redis, "Redis", "Redis 7.2.16")
+System_Ext(s3, "Amazon S3")
+System_Ext(whatsapp, "Meta WhatsApp Cloud API")
+System_Ext(twilio, "Twilio (SMS)")
+
+Rel(controllersPainel, tenancy, "Resolve o tenant da sessão")
+Rel(controllersApi, tenancy, "Resolve o tenant do dono do token")
+Rel(controllersPainel, disponibilidade, "Consulta horários livres")
+Rel(controllersApi, disponibilidade, "Consulta horários livres")
+Rel(controllersPainel, models, "Lê e grava", "Eloquent")
+Rel(controllersApi, models, "Lê e grava", "Eloquent")
+Rel(controllersPainel, anexos, "Grava e lê anexos")
+
+Rel(tenancy, models, "Aplica escopo global tenant_id")
+Rel(models, criptografia, "Gera cpf_hash ao salvar")
+Rel(models, postgres, "Lê e grava", "SQL/TCP 5432")
+
+Rel(controllersPainel, eventos, "Dispara AgendamentoStatusAlterado")
+Rel(eventos, models, "Lê dados do agendamento")
+
+Rel(enfileirarLembretes, models, "Seleciona agendamentos pendentes")
+Rel(enfileirarLembretes, jobLembrete, "Despacha um job por lembrete", "fila notificacoes / Redis")
+Rel(jobLembrete, canais, "Envia a mensagem")
+Rel(jobLembrete, redis, "Consome/confirma job", "RESP/TCP 6379")
+Rel(canais, whatsapp, "Tenta enviar (canal principal)", "HTTPS")
+Rel(canais, twilio, "Envia (fallback)", "HTTPS")
+
+Rel(anexos, s3, "Grava e gera URL pré-assinada", "HTTPS / S3 API")
+
+LAYOUT_WITH_LEGEND()
+@enduml

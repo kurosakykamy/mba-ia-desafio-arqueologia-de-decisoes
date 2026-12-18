@@ -1,0 +1,44 @@
+@startuml horalis-c2
+!include <C4/C4_Container>
+
+title Horalis — C2 (Containers, estado atual)
+
+Person(recepcao, "Recepção / Administrador da clínica")
+Person(profissional, "Profissional de saúde")
+
+System_Boundary(horalis, "Horalis") {
+    Container(nginx, "nginx", "nginx 1.27.5", "Front HTTP, serve assets estáticos e encaminha PHP")
+    Container(app, "Aplicação", "PHP-FPM, Laravel 10 / PHP 8.2", "Painel Blade (recepção/profissional) e API REST /api/v1 (app do paciente)")
+    Container(worker, "Worker", "Laravel Queue Worker", "Processa a fila notificacoes/default: envia os lembretes")
+    Container(scheduler, "Scheduler", "Laravel Scheduler", "Dispara lembretes:enfileirar a cada 10 min, sem sobreposição")
+    ContainerDb(postgres, "Postgres", "PostgreSQL 16.15", "Schema único; tenants, users, dados de clínica com tenant_id")
+    ContainerQueue(redis, "Redis", "Redis 7.2.16", "Fila de jobs, cache e armazenamento de sessão")
+    ContainerDb(s3, "Disco de anexos", "Amazon S3 (produção) / adobe/s3mock 4.7.0 (desenvolvimento)", "Armazena os anexos dos agendamentos")
+}
+
+System_Ext(appPaciente, "App do paciente", "Mobile, cliente da API")
+System_Ext(whatsapp, "Meta WhatsApp Cloud API")
+System_Ext(twilio, "Twilio (SMS)")
+System_Ext(sentry, "Sentry")
+
+Rel(recepcao, nginx, "Acessa o painel", "HTTPS")
+Rel(profissional, nginx, "Acessa o painel", "HTTPS")
+Rel(appPaciente, nginx, "Consome a API", "HTTPS/JSON")
+
+Rel(nginx, app, "Encaminha requisições PHP", "FastCGI")
+
+Rel(app, postgres, "Lê e grava", "SQL/TCP 5432")
+Rel(app, redis, "Enfileira jobs, grava cache e sessão", "RESP/TCP 6379")
+Rel(app, s3, "Grava anexo e gera URL pré-assinada", "HTTPS / S3 API")
+Rel(app, sentry, "Reporta erros", "HTTPS")
+
+Rel(scheduler, redis, "Despacha job de lembrete na fila notificacoes", "RESP/TCP 6379")
+
+Rel(worker, redis, "Consome a fila notificacoes/default", "RESP/TCP 6379")
+Rel(worker, postgres, "Lê o agendamento e grava lembrete_enviado_em", "SQL/TCP 5432")
+Rel(worker, whatsapp, "Envia lembrete (canal principal)", "HTTPS / Cloud API")
+Rel(worker, twilio, "Envia lembrete (fallback)", "HTTPS")
+Rel(worker, sentry, "Reporta erros", "HTTPS")
+
+LAYOUT_WITH_LEGEND()
+@enduml

@@ -1,7 +1,29 @@
 @startuml horalis-c1
 !include <C4/C4_Context>
-title Horalis — C1 (esqueleto)
-Person(recepcao, "Recepção")
-System(horalis, "Horalis")
-Rel(recepcao, horalis, "Usa")
+
+title Horalis — C1 (Contexto do sistema, estado atual)
+
+Person(recepcao, "Recepção / Administrador da clínica", "Marca, remarca e cancela atendimentos; cadastra pacientes e profissionais")
+Person(profissional, "Profissional de saúde", "Consulta sua agenda e atende os pacientes")
+Person(paciente, "Paciente", "Vê horários livres, marca e cancela consultas pelo app")
+
+System(horalis, "Horalis", "Monólito Laravel: painel web para a clínica e API REST para o app do paciente")
+
+System_Ext(whatsapp, "Meta WhatsApp Cloud API", "Envia o lembrete de consulta, canal principal")
+System_Ext(twilio, "Twilio", "Envia o lembrete de consulta por SMS, canal de fallback")
+System_Ext(s3, "Amazon S3", "Armazena os anexos dos agendamentos (exames, documentos)")
+System_Ext(sentry, "Sentry", "Recebe e agrupa os erros da aplicação")
+System_Ext(appPaciente, "App do paciente", "Aplicativo mobile, cliente da API /api/v1 (fora do escopo deste repositório)")
+
+Rel(recepcao, horalis, "Usa o painel", "HTTPS")
+Rel(profissional, horalis, "Usa o painel", "HTTPS")
+Rel(paciente, appPaciente, "Usa")
+Rel(appPaciente, horalis, "Consome a API", "HTTPS/JSON")
+
+Rel(horalis, whatsapp, "Envia lembrete de consulta", "HTTPS")
+Rel(horalis, twilio, "Envia lembrete de consulta (fallback)", "HTTPS")
+Rel(horalis, s3, "Grava e lê anexos", "HTTPS")
+Rel(horalis, sentry, "Reporta erros", "HTTPS")
+
+LAYOUT_WITH_LEGEND()
 @enduml
