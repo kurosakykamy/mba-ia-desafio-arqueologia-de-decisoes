@@ -12,7 +12,7 @@ Helena Duarte relatou que, em conversa com seis clínicas, todas relataram que o
 ## Opções consideradas
 
 - **Continuar só no e-mail, melhorando texto e horário de envio** — Marcos Teixeira propôs mandar o lembrete 24h antes e de novo 2h antes. Helena Duarte descartou: "acho que não resolve. o paciente não abre o e-mail, não é questão de horário" (`contexto/slack/arquitetura.md:51-52`).
-- **WhatsApp oficial** — descartado para este momento por ser "bem burocrático" (`contexto/slack/arquitetura.md:49`), com o registro explícito de que a interface ficaria preparada para adicioná-lo depois (ver [ADR-006](./ADR-006-abstracao-canal-lembrete.md)).
+- **WhatsApp oficial** — descartado para este momento por ser "bem burocrático" (`contexto/slack/arquitetura.md:50`), com o registro explícito de que a interface ficaria preparada para adicioná-lo depois (ver [ADR-006](./ADR-006-abstracao-canal-lembrete.md)).
 - **SMS via provedor externo (Twilio)** (escolhida) — considerado rápido de implementar; Twilio escolhido por ter API simples e número brasileiro (`contexto/slack/arquitetura.md:53-54`).
 
 ## Decisão
