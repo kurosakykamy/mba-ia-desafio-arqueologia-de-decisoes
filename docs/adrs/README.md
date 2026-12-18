@@ -1,6 +1,6 @@
 # Decisões arquiteturais da Horalis
 
-Porta de entrada para as decisões arquiteturais da Horalis, reconstruídas a partir do código, do histórico do git e dos rastros disponíveis em `contexto/` e `docs/`. Veja `../../README.md` para como esta investigação foi conduzida.
+Porta de entrada para as decisões arquiteturais da Horalis, reconstruídas a partir do código, do histórico do git e dos rastros disponíveis em `contexto/` e `docs/`. Veja o README da raiz para como esta investigação foi conduzida.
 
 ## Todas as ADRs
 
@@ -115,7 +115,7 @@ Decisão aplicada: a regra dos 3 Es (estrutural, evidente, estável). Falhar em 
 |---|---|---|
 | Upgrades de framework e PHP (Laravel 6/8/9/10) | Commits `5f57d55`, `2069974`, `9cae2ef`, `40d1dc9` | Falha em **estrutural** — manutenção de dependências, não muda a forma do sistema; o próprio Slack confirma que a API "não mudou nada pra fora, só dependência" |
 | Troca do php-cs-fixer pelo Pint | Commits `d179407`, `97ab0bf` | Falha em **estrutural** — ferramenta de formatação de código, sem efeito na arquitetura |
-| Regra de não fazer deploy na sexta-feira | `contexto/slack/arquitetura.md:40,77-78` | Falha em **estrutural** — norma de processo de equipe, não decisão de arquitetura |
+| Regra de não fazer deploy na sexta-feira | `contexto/slack/arquitetura.md:40` e `:77-78` | Falha em **estrutural** — norma de processo de equipe, não decisão de arquitetura |
 | Correção do fuso horário dos lembretes | Commit `81c9949`, `contexto/slack/geral.md:25-39` | Falha em **estrutural** — correção de um defeito (comparação em UTC vs. horário local), não uma escolha entre alternativas |
 | Ajuste de `timeout`/`tries`/`backoff` dos jobs de lembrete | Commit `83763e2`, `contexto/slack/arquitetura.md:162-169` | Falha em **estrutural** — sintonia de parâmetro operacional dentro de um mecanismo já decidido (ver ADR-005) |
 | Separar a agenda num microsserviço em 2020 | `docs/ARQUITETURA.md` §Próximos passos | Falha em **evidente** — plano registrado em 2019, nunca executado; não existe no HEAD nem em nenhum commit |
