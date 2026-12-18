@@ -26,7 +26,7 @@ Não existem mais no compose: `mailhog` (removido, commit `9ca4b39`), qualquer r
 - **Anexos:** `app/Anexos/ArmazenamentoAnexos.php` — grava no disco `s3`, gera URL pré-assinada de 10 minutos.
 - **Criptografia:** `app/Criptografia/HashCpf.php` — HMAC-SHA256 para busca por CPF; CPF e notas clínicas com cast `encrypted` nos models.
 - **Eventos:** `app/Events/AgendamentoStatusAlterado.php` → `app/Listeners/{AvisarListaEspera,RegistrarMudancaDeStatus}.php`.
-- **Models:** `app/Models/{Agendamento,Anexo,Bloqueio,Disponibilidade,ListaEspera,Paciente,Profissional,Servico,Tenant,User}.php` — todos de clínica usam a trait `BelongsToTenant`, exceto `Tenant` e `User`/`Paciente` que também a usam (ambos têm `tenant_id`).
+- **Models:** `app/Models/{Agendamento,Anexo,Bloqueio,Disponibilidade,ListaEspera,Paciente,Profissional,Servico,Tenant,User}.php` — todos usam a trait `BelongsToTenant` (e têm `tenant_id`), exceto `Tenant`, que é o model global.
 
 ## Integrações externas
 
@@ -37,7 +37,8 @@ Não existem mais no compose: `mailhog` (removido, commit `9ca4b39`), qualquer r
 
 ## Modelo de dados (schema único)
 
-- `tenants`, `users` — tabelas globais (sem `tenant_id`).
+- `tenants` — única tabela global, sem `tenant_id`.
+- `users` — login da equipe da clínica; tem `tenant_id` desde a criação da tabela (`database/migrations/2014_10_12_000000_create_users_table.php`), filtrada por escopo global como as demais.
 - `profissionais`, `servicos`, `disponibilidades`, `bloqueios`, `pacientes`, `agendamentos`, `anexos`, `lista_espera` — todas com `tenant_id` (migration `database/migrations/2022_06_09_162000_add_tenant_id_to_tabelas_da_clinica.php`), filtradas por escopo global (`app/Tenancy/TenantScope.php`).
 - `pacientes.cpf` e `agendamentos.notas_clinicas` — cast `encrypted`; `pacientes.cpf_hash` — HMAC para busca.
 - `personal_access_tokens` — tokens do Sanctum, com `expires_at` desde `database/migrations/2023_07_11_140500_add_expires_at_to_personal_access_tokens_table.php`.

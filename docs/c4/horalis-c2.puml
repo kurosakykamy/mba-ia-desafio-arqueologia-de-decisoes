@@ -32,6 +32,7 @@ Rel(app, redis, "Enfileira jobs, grava cache e sessão", "RESP/TCP 6379")
 Rel(app, s3, "Grava anexo e gera URL pré-assinada", "HTTPS / S3 API")
 Rel(app, sentry, "Reporta erros", "HTTPS")
 
+Rel(scheduler, postgres, "Seleciona agendamentos a lembrar, por tenant", "SQL/TCP 5432")
 Rel(scheduler, redis, "Despacha job de lembrete na fila notificacoes", "RESP/TCP 6379")
 
 Rel(worker, redis, "Consome a fila notificacoes/default", "RESP/TCP 6379")

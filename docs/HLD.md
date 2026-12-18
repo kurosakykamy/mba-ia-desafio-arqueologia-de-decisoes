@@ -41,7 +41,7 @@ Sete containers compõem o sistema hoje: `nginx`, `app` (PHP-FPM), `worker` (fil
 
 ## Modelo de dados
 
-Schema Postgres único (não há mais schema por clínica). `tenants` e `users` são tabelas globais, sem `tenant_id`. As tabelas de clínica (`profissionais`, `servicos`, `disponibilidades`, `bloqueios`, `pacientes`, `agendamentos`, `anexos`, `lista_espera`) têm a coluna `tenant_id`, preenchida automaticamente na criação e filtrada por um escopo global (`BelongsToTenant` + `TenantScope`) em toda consulta Eloquent. ([ADR-013](adrs/ADR-013-schema-unico-com-tenant-id.md))
+Schema Postgres único (não há mais schema por clínica). Só `tenants` é tabela global, sem `tenant_id`. Todas as demais — `users` (login da equipe da clínica) e as tabelas de clínica propriamente ditas (`profissionais`, `servicos`, `disponibilidades`, `bloqueios`, `pacientes`, `agendamentos`, `anexos`, `lista_espera`) — têm a coluna `tenant_id`, preenchida automaticamente na criação e filtrada por um escopo global (`BelongsToTenant` + `TenantScope`) em toda consulta Eloquent. ([ADR-013](adrs/ADR-013-schema-unico-com-tenant-id.md))
 
 Dados sensíveis: `pacientes.cpf` e `agendamentos.notas_clinicas` usam o cast `encrypted` do Laravel; `pacientes.cpf_hash` guarda um HMAC-SHA256 do CPF (chave em `CPF_HASH_KEY`) para permitir a busca sem expor o valor em texto claro. ([ADR-012](adrs/ADR-012-criptografia-de-campo-cpf-notas-clinicas.md))
 

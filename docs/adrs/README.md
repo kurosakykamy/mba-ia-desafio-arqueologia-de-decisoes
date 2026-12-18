@@ -1,6 +1,6 @@
 # Decisões arquiteturais da Horalis
 
-Porta de entrada para as decisões arquiteturais da Horalis, reconstruídas a partir do código, do histórico do git e dos rastros disponíveis em `contexto/` e `docs/`. Veja o README da raiz para como esta investigação foi conduzida.
+Porta de entrada para as decisões arquiteturais da Horalis, reconstruídas a partir do código, do histórico do git e dos rastros disponíveis em `contexto/` e `docs/`. Veja o [README da raiz](../../README.md) para como esta investigação foi conduzida.
 
 ## Todas as ADRs
 
@@ -128,8 +128,8 @@ Candidatos adicionais considerados e descartados por falta de evidência do porq
 
 | Candidato | Evidência | Por que ficou de fora |
 |---|---|---|
-| PostgreSQL como banco relacional | Commits `c5c258b`, `9657955`; `contexto/atas/2019-04-02-kickoff-tecnico.md:47` ("o Rafael já deixou configurado") | Falha em **evidente** — nenhuma fonte registra motivo ou alternativa avaliada |
-| Sentry como ferramenta de rastreio de erros | Commits `2bc64ae`, `4e03756` | Falha em **evidente** — vigente no HEAD (`config/sentry.php`), mas sem qualquer rastro do porquê |
+| PostgreSQL como banco relacional | Commits `c5c258b`, `9657955`; `contexto/atas/2019-04-02-kickoff-tecnico.md:47` ("o Rafael já deixou configurado") | Não é decisão independente — listado como detalhe de stack dentro da mesma decisão de ADR-001, sem deliberação ou alternativa próprias |
+| Sentry como ferramenta de rastreio de erros | Commits `2bc64ae`, `4e03756` | Falha em **estrutural** — adoção de ferramenta de observabilidade de terceiro, não muda a forma do sistema, comparável ao Pint |
 
 E um candidato descartado por não ser uma decisão independente:
 

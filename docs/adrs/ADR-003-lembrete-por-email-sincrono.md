@@ -7,7 +7,7 @@
 
 ## Contexto e problema
 
-O escopo do MVP incluía lembrete do atendimento para o paciente por e-mail, com até 24 horas de antecedência (`contexto/atas/2019-04-02-kickoff-tecnico.md:25`). No lançamento, a Horalis atendia três clínicas parceiras, com baixo volume de agendamentos.
+O escopo do MVP incluía lembrete do atendimento para o paciente por e-mail (`contexto/atas/2019-04-02-kickoff-tecnico.md:25`), com até 24 horas de antecedência (`docs/ARQUITETURA.md:49`). No lançamento, a Horalis atendia três clínicas parceiras, com baixo volume de agendamentos.
 
 ## Opções consideradas
 
