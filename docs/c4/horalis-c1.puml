@@ -1,0 +1,7 @@
+@startuml horalis-c1
+!include <C4/C4_Context>
+title Horalis — C1 (esqueleto)
+Person(recepcao, "Recepção")
+System(horalis, "Horalis")
+Rel(recepcao, horalis, "Usa")
+@enduml
