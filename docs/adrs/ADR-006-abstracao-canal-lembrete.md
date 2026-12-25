@@ -26,7 +26,7 @@ Criar uma interface `CanalLembrete` com um método `enviar($paciente, $mensagem)
 
 ### Negativas
 
-- No desenho inicial, um único canal valia para todas as clínicas, configurado no `.env`; a clínica não escolhia (`contexto/slack/arquitetura.md:58-59`).
+- No desenho inicial, um único canal valia para todas as clínicas, configurado no .env; a clínica não escolhia (`contexto/slack/arquitetura.md:58-59`).
 
 ## Evidências
 
