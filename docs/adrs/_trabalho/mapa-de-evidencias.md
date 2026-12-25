@@ -121,7 +121,7 @@ Convenção de rastro: `arquivo:linha` ou `arquivo:linhaA-linhaB`, contado na ve
 
 ### 15 — 2023-12-05 — Remoção do canal de e-mail dos lembretes
 - Commits: `5b4aca3` (2023-12-05, remove canal de e-mail dos lembretes), `9ca4b39` (2024-06-11, remove mailhog do compose)
-- Caminhos: `config/lembretes.php`
+- Caminhos: `app/Lembretes/Canais/EmailCanal.php`, `config/lembretes.php`
 - Rastro do porquê: **nenhum rastro menciona esta remoção** — nem Slack, nem ata, nem e-mail
 - Status proposto: Accepted
 - Relações propostas: supersedes #3

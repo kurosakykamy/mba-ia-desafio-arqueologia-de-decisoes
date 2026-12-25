@@ -7,7 +7,7 @@
 
 ## Contexto e problema
 
-No kickoff técnico do projeto, a Horalis tinha um prazo de três meses para colocar o MVP em produção em três clínicas parceiras, com a primeira mensalidade das parceiras começando a contar em julho — prazo descrito como inegociável (`contexto/atas/2019-04-02-kickoff-tecnico.md:28`). O time técnico era formado por duas pessoas: Rafael Lima (CTO) e Juliana Prado (desenvolvedora) (`contexto/atas/2019-04-02-kickoff-tecnico.md:7`). Era preciso decidir a stack e a forma de construir o sistema.
+No kickoff técnico do projeto, a Horalis tinha um prazo de três meses para colocar o MVP em produção em três clínicas parceiras, com a primeira mensalidade das parceiras começando a contar em julho — prazo descrito como inegociável (`contexto/atas/2019-04-02-kickoff-tecnico.md:28`). O time técnico era formado por duas pessoas: Rafael Lima (CTO) e Juliana Prado (desenvolvedora) (`contexto/atas/2019-04-02-kickoff-tecnico.md:38`). Era preciso decidir a stack e a forma de construir o sistema.
 
 ## Opções consideradas
 
@@ -16,22 +16,21 @@ No kickoff técnico do projeto, a Horalis tinha um prazo de três meses para col
 
 ## Decisão
 
-Construir a Horalis como um monólito em PHP com Laravel, com as telas do painel renderizadas no servidor em Blade, sem front-end separado nem build de JavaScript (`contexto/atas/2019-04-02-kickoff-tecnico.md:34`).
+Construir a Horalis como um monólito em PHP com Laravel, com as telas do painel renderizadas no servidor em Blade, sem front-end separado (`contexto/atas/2019-04-02-kickoff-tecnico.md:34`) nem build de JavaScript (`docs/ARQUITETURA.md:11`).
 
 ## Consequências
 
 ### Positivas
 
-- Permitiu entregar o MVP dentro do prazo de três meses: o projeto iniciou em 2019-04-01 (commit `c5c258b`) e o MVP foi ao ar para as três clínicas parceiras em 2019-07-01 (`contexto/slack/arquitetura.md:9`).
-- Um único serviço para construir, testar e implantar, sem coordenar front-end e back-end separados.
+- O MVP foi ao ar para as três clínicas parceiras em 2019-07-01, dentro do prazo (`contexto/slack/arquitetura.md:9`).
+- Evitou manter dois projetos, API e front-end, num prazo de três meses (`contexto/atas/2019-04-02-kickoff-tecnico.md:39`).
 
 ### Negativas
 
-- O painel não tem interface dinâmica (SPA); qualquer interação mais rica exige recarregar a página ou JavaScript manual sobre o Blade.
-- Quando a aplicação precisou expor dados para um cliente externo (o app do paciente, ver [ADR-008](./ADR-008-api-rest-versionada-na-url.md)), a API foi construída dentro do mesmo monólito em vez de um serviço dedicado — uma consequência direta de não ter havido, em 2019, nenhuma camada de API desacoplada da camada Blade.
+- Quando veio o app do paciente, não havia API: tudo era Blade, e ela precisou ser criada (`contexto/slack/arquitetura.md:81-82`, ver [ADR-008](./ADR-008-api-rest-versionada-na-url.md)).
 
 ## Evidências
 
 - Commits: `c5c258b` — projeto inicial (laravel 5.8); `92b00f0` — remove frontend do skeleton, vamos de blade puro
 - Arquivos: `composer.json`, `app/Http/Controllers/AgendaController.php`
-- Rastros: `contexto/atas/2019-04-02-kickoff-tecnico.md:34` (decisão), `:36-40` (motivos), `:42-43` (alternativa descartada)
+- Rastros: `contexto/atas/2019-04-02-kickoff-tecnico.md:34` (decisão), `:36-40` (motivos), `:42-43` (alternativa descartada); `contexto/slack/arquitetura.md:9` (MVP no ar), `:81-82` (API criada depois); `docs/ARQUITETURA.md:11`

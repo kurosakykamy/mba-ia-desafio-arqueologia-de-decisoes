@@ -27,10 +27,10 @@ Adotar Sanctum, com um token por dispositivo (`contexto/slack/arquitetura.md:93`
 
 ### Negativas
 
-- Nenhuma consequência negativa está registrada nas fontes.
+- O paciente faz login antes de se saber a clínica, e a tabela de tokens ficou no schema da clínica: o app precisou enviar o identificador da clínica no login e no header `X-Clinica`, com o middleware ajustando o schema antes do Sanctum (`contexto/slack/arquitetura.md:94-95`), no desenho de schema por clínica então vigente.
 
 ## Evidências
 
 - Commits: `4381c6b` — instala sanctum; `e75f608` — login do paciente por token
 - Arquivos: `config/sanctum.php`, `app/Http/Controllers/Api/V1/AuthController.php`
-- Rastros: `contexto/slack/arquitetura.md:88-93` (discussão e decisão)
+- Rastros: `contexto/slack/arquitetura.md:88-93` (discussão e decisão), `:94-95` (consequência para o login)

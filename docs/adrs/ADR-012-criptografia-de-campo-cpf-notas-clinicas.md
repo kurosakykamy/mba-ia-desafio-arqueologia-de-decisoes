@@ -15,7 +15,7 @@ A equipe avaliava deixar de separar cada clínica em seu próprio schema e passa
 
 ## Decisão
 
-Seguir as quatro recomendações da DPO (`contexto/emails/2022-05-03-dpo-criptografia.md:16-26`): (1) CPF e notas clínicas gravados já criptografados pela aplicação, campo a campo; (2) manter a criptografia de disco do RDS, mas sem contar com ela como proteção suficiente; (3) guardar ao lado do CPF um hash com chave (HMAC) para permitir a busca sem expor o valor original, com a chave mantida separada do banco; (4) só unificar os dados das clínicas depois que a criptografia estiver em produção e os dados existentes já convertidos.
+Seguir as quatro recomendações da DPO (`contexto/emails/2022-05-03-dpo-criptografia.md:16-26`): (1) CPF e notas clínicas gravados já criptografados pela aplicação, campo a campo; (2) manter a criptografia de disco do RDS, mas sem contar com ela como proteção suficiente; (3) guardar ao lado do CPF um hash com chave (HMAC) para permitir a busca sem expor o valor original, com a chave mantida separada do banco; (4) só unificar os dados das clínicas depois que a criptografia estiver em produção e os dados existentes já convertidos. A equipe aceitou: "Vamos fazer a criptografia de CPF e notas clínicas antes de qualquer unificação" (`contexto/emails/2022-05-03-dpo-criptografia.md:52`).
 
 ## Consequências
 
@@ -25,10 +25,10 @@ Seguir as quatro recomendações da DPO (`contexto/emails/2022-05-03-dpo-criptog
 
 ### Negativas
 
-- A busca por CPF deixa de ser uma comparação direta e passa a depender de um hash HMAC com chave própria, mantida fora do banco — uma peça de infraestrutura extra a gerir e proteger.
+- A busca por CPF deixa de ser uma comparação direta e passa a depender de um hash com chave própria, mais um segredo a guardar separado do banco (`contexto/emails/2022-05-03-dpo-criptografia.md:23`).
 
 ## Evidências
 
 - Commits: `1be1d22` — criptografia de cpf e notas clínicas; `98ff77d` — busca de paciente por cpf com hash; `1896d92` — comando para criptografar dados existentes
 - Arquivos: `app/Criptografia/HashCpf.php`, `app/Models/Paciente.php`
-- Rastros: `contexto/emails/2022-05-03-dpo-criptografia.md:14` (contexto), `:16-26` (as quatro recomendações), `:19-20` (alternativa considerada e descartada)
+- Rastros: `contexto/emails/2022-05-03-dpo-criptografia.md:14` (contexto), `:16-26` (as quatro recomendações), `:19-20` (alternativa considerada e descartada), `:52` (aceite da equipe)

@@ -16,20 +16,20 @@ A Horalis guarda dados de saúde de pacientes, que a LGPD trata como dados sens�
 
 ## Decisão
 
-Isolar os dados de cada clínica em um schema Postgres próprio (`clinica_<slug>`), com o schema `public` guardando apenas o que é comum a todas as clínicas.
+Isolar os dados de cada clínica em um schema Postgres próprio (`clinica_<slug>`), com o schema `public` guardando apenas o que é comum a todas as clínicas (`contexto/atas/2019-04-02-kickoff-tecnico.md:57`; `docs/ARQUITETURA.md:25`).
 
 ## Consequências
 
 ### Positivas
 
-- Isolamento físico forte dos dados sensíveis de cada clínica, atendendo à orientação jurídica.
-- Um filtro esquecido numa consulta não tem como mostrar paciente de outra clínica, porque a outra clínica está em outro schema.
+- Os dados de saúde de uma clínica nunca ficam na mesma tabela que os de outra, atendendo à orientação jurídica (`docs/ARQUITETURA.md:28`).
+- Uma consulta esquecida não enxerga outra clínica (`contexto/atas/2019-04-02-kickoff-tecnico.md:60`).
 
 ### Negativas
 
-- As migrations das tabelas de clínica precisam rodar em todos os schemas (`php artisan tenants:migrate`), e esse tempo cresce com o número de clínicas. Esse crescimento foi o gatilho do incidente registrado em `docs/postmortems/2022-04-12-deploy-travado.md`, em que a migration de uma coluna nova levou 5h30 para passar por 380 schemas, com clínicas recebendo erro 500 enquanto seu schema não era migrado.
-- Criar uma clínica nova exige criar um schema (`php artisan tenants:criar`), um passo operacional a mais que um simples registro em tabela.
-- Esses dois problemas levaram à substituição desta decisão por [ADR-013](./ADR-013-schema-unico-com-tenant-id.md).
+- As migrations das tabelas de clínica precisam rodar em todos os schemas (`contexto/atas/2019-04-02-kickoff-tecnico.md:62`), e o tempo cresce com o número de clínicas (`docs/postmortems/2022-04-12-deploy-travado.md:57`): em 2022, uma coluna nova levou 5h30 para passar por 380 schemas, com erro 500 nas clínicas ainda não migradas (`docs/postmortems/2022-04-12-deploy-travado.md:11`).
+- Cada clínica nova exige criar o seu schema (`contexto/atas/2019-04-02-kickoff-tecnico.md:62`).
+- O tempo de migration e o estado misto durante o deploy levaram à substituição por [ADR-013](./ADR-013-schema-unico-com-tenant-id.md) (`contexto/atas/2022-05-20-reuniao-tenancy.md:14-17`).
 
 ## Evidências
 

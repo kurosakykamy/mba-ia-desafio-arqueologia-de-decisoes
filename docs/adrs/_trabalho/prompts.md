@@ -55,7 +55,7 @@ literalmente a frase, sinalize como risco de paráfrase não verificada em vez
 de aceitar a frase como está.
 ```
 
-Uma versão anterior deste arquivo dizia que a auditoria tinha rodado em `ADR-013`, `ADR-005` e `ADR-010` sem achar nada; isso não tinha sido feito. Ela foi executada na rodada de correção do professor e achou problemas nas três (ver `erros-da-ia.md`). As outras 12 ADRs não passaram por ela.
+Uma versão anterior deste arquivo dizia que a auditoria tinha rodado em `ADR-013`, `ADR-005` e `ADR-010` sem achar nada; isso não tinha sido feito. Ela foi executada na rodada de correção do professor e achou problemas nas três (ver `erros-da-ia.md`). Na sequência, as outras 12 ADRs passaram pela mesma leitura.
 
 ## Consulta ao Context7 para a sintaxe do C4-PlantUML (Tarefa 8)
 

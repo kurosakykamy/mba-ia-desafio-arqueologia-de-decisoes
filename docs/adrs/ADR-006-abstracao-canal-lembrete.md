@@ -6,11 +6,12 @@
 
 ## Contexto e problema
 
-Helena Duarte relatou que conversou com seis clínicas na semana e todas diziam a mesma coisa: paciente não lê e-mail. A Odonto Vila Mariana havia medido faltas subindo para 22% em fevereiro (`contexto/slack/arquitetura.md:46-47`). As clínicas pediam SMS e, em menor medida, WhatsApp. Era preciso decidir como a aplicação enviaria lembretes por mais de um canal sem acoplar o job de envio a um provedor específico (ver também [ADR-007](./ADR-007-sms-via-twilio.md)).
+Helena Duarte relatou que conversou com seis clínicas na semana e todas diziam a mesma coisa: paciente não lê e-mail. A Odonto Vila Mariana havia medido faltas subindo para 22% em fevereiro (`contexto/slack/arquitetura.md:46-47`). As clínicas pediam SMS, e muitas pediam WhatsApp (`contexto/slack/arquitetura.md:49`), que Helena pediu para deixar preparado (`:55`). Era preciso decidir como a aplicação enviaria lembretes por mais de um canal sem que o job chamasse o provedor diretamente (`:56`) (ver também [ADR-007](./ADR-007-sms-via-twilio.md)).
 
 ## Opções consideradas
 
-As fontes não registram uma alternativa explícita a uma camada de abstração — a decisão nasce diretamente da constatação de que mais de um canal seria necessário (SMS de imediato, WhatsApp no futuro).
+- **Job de envio chamando o Twilio diretamente** — descartada: o job não chama o Twilio direto, para que o WhatsApp entre depois como mais uma implementação (`contexto/slack/arquitetura.md:55-57`).
+- **Interface `CanalLembrete`** (escolhida) — o SMS é uma implementação, o e-mail outra, e o WhatsApp será mais uma (`contexto/slack/arquitetura.md:56-57`).
 
 ## Decisão
 
@@ -25,10 +26,10 @@ Criar uma interface `CanalLembrete` com um método `enviar($paciente, $mensagem)
 
 ### Negativas
 
-- Nenhuma consequência negativa está registrada nas fontes.
+- No desenho inicial, um único canal valia para todas as clínicas, configurado no `.env`; a clínica não escolhia (`contexto/slack/arquitetura.md:58-59`).
 
 ## Evidências
 
 - Commits: `850b301` — interface de canal pros lembretes
 - Arquivos: `app/Lembretes/CanalLembrete.php`
-- Rastros: `contexto/slack/arquitetura.md:56-57` (decisão), `contexto/slack/geral.md:90-91` (resultado três anos depois)
+- Rastros: `contexto/slack/arquitetura.md:55-59` (decisão e limite inicial), `contexto/slack/geral.md:90-91` (resultado três anos depois)
