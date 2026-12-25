@@ -1,6 +1,6 @@
 # Gabarito de ADR (MADR adaptado para este desafio)
 
-Todas as 16 ADRs seguem esta estrutura, sem exceção. Regras:
+Todas as 15 ADRs seguem esta estrutura, sem exceção. Regras:
 
 - A linha `**Relações:**` **some inteiramente** quando a ADR não tem nenhuma relação com outra.
 - Quando há mais de uma relação, cada uma vai em sua própria linha dentro do mesmo bloco de metadados.

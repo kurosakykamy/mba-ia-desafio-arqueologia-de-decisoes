@@ -2,11 +2,34 @@
 
 Um bloco por prompt, na ordem em que foi usado. Alimenta a seção do `README.md` da raiz que mostra os prompts da investigação.
 
-**Regra de uso:** o prompt é registrado no momento em que é escrito/adaptado, com o objetivo real que motivou aquela chamada — não reescrito depois para parecer mais elegante.
+**Regra de uso:** o prompt é registrado no momento em que é escrito. Exceção a declarar: os blocos de extração de decisões e de auditoria foram redigidos pela IA depois das tarefas a que se referem, ao montar o README; o primeiro é uma reconstrução, não uma transcrição.
 
-## Extração de decisões a partir do git log + rastros (Tarefa 2)
+## Prompts escritos por mim
 
-**Objetivo:** montar o mapa de evidências que vira a única fonte autorizada para as 16 ADRs, obrigando toda decisão candidata a vir com um commit, um arquivo e, quando existir, um rastro citado por `arquivo:linha` — nunca uma afirmação solta.
+**Pedido inicial** (escrito por mim; o caminho local do arquivo foi abreviado):
+
+```
+este repositório contém um desafio técnico a ser entregue. Leia atentamente o
+arquivo README.md, que descreve o contexto do projeto (o SaaS Horalis) e os
+requisitos/instruções formais do desafio de "Arqueologia de Decisões". Em
+seguida, analise a estrutura e o conteúdo do código-fonte do repositório
+(incluindo histórico do git, documento de arquitetura e demais artefatos
+mencionados no README) para entender o estado atual do projeto. Com base nessa
+análise, crie um plano de ação detalhado e sequencial para realizar todas as
+entregas exigidas pelo desafio, especificando as etapas, os artefatos a serem
+produzidos e os critérios de conclusão de cada entrega.
+```
+
+**Ajuste pedido pelo professor** (escrito por mim, seguido do comentário recebido):
+
+```
+tivemos um retorno do professor sobre essa tarefa analise o comentario e crie
+uma plano par fazermos os ajustes
+```
+
+## Extração de decisões a partir do git log + rastros (reconstrução)
+
+**Objetivo:** montar o mapa de evidências que vira a única fonte autorizada para as ADRs, obrigando toda decisão candidata a vir com um commit, um arquivo e, quando existir, um rastro citado por `arquivo:linha` — nunca uma afirmação solta.
 
 ```
 Para cada decisão arquitetural candidata encontrada no histórico do git e nos
@@ -18,9 +41,9 @@ vez de inferir um motivo plausível. Sempre que duas fontes divergirem sobre o
 motivo de uma mesma decisão, registre as duas versões antes de escolher uma.
 ```
 
-Essa instrução é a que efetivamente produziu `docs/adrs/_trabalho/mapa-de-evidencias.md`: cada uma das 16 linhas do núcleo segue exatamente esse formato, e é o que tornou possível, mais tarde, marcar `ADR-010` e `ADR-016` como `Needs Input` em vez de inventar um motivo para a migração à AWS ou para a remoção do e-mail, e registrar a divergência de `ADR-013` (ata de 2022-05-20 vs. Slack de 2023-10-17) em vez de escolher uma fonte sem justificar.
+Essa é a instrução, reconstruída, que descreve como foi produzido `docs/adrs/_trabalho/mapa-de-evidencias.md`: cada uma das 15 linhas do núcleo segue exatamente esse formato, e é o que tornou possível, mais tarde, marcar `ADR-010` e `ADR-015` como `Needs Input` em vez de inventar um motivo para a migração à AWS ou para a remoção do e-mail, e registrar a divergência de `ADR-013` (ata de 2022-05-20 vs. Slack de 2023-10-17) em vez de escolher uma fonte sem justificar.
 
-## Auditoria semântica de uma ADR pronta: "de onde saiu esta frase?" (Tarefa 9)
+## Auditoria semântica de uma ADR pronta: "de onde saiu esta frase?"
 
 **Objetivo:** depois de uma ADR escrita, reler cada afirmação de motivo perguntando se ela está literalmente numa fonte ou se é uma paráfrase razoável demais para ser verificada — o tipo de erro que passa despercebido numa primeira leitura porque soa coerente.
 
@@ -32,7 +55,7 @@ literalmente a frase, sinalize como risco de paráfrase não verificada em vez
 de aceitar a frase como está.
 ```
 
-Rodei essa auditoria contra `ADR-013`, `ADR-005` e `ADR-010` depois de escritas (ver o resultado abaixo, antes do commit final). Nas três, toda afirmação de motivo rastreou de volta a uma citação já presente na seção de Evidências; não apareceu nenhuma frase nova para corrigir nesta rodada — o que é consistente com o fato de essas três ADRs terem sido escritas lendo a fonte linha a linha, no mesmo momento, em vez de resumidas de memória depois.
+Uma versão anterior deste arquivo dizia que a auditoria tinha rodado em `ADR-013`, `ADR-005` e `ADR-010` sem achar nada; isso não tinha sido feito. Ela foi executada na rodada de correção do professor e achou problemas nas três (ver `erros-da-ia.md`). As outras 12 ADRs não passaram por ela.
 
 ## Consulta ao Context7 para a sintaxe do C4-PlantUML (Tarefa 8)
 

@@ -7,7 +7,7 @@
 
 ## Contexto e problema
 
-Em 2020-02-11, a Clínica Movimento reclamou de pacientes recebendo o lembrete duas ou três vezes. Marcos Teixeira investigou: o comando `lembretes:enviar` havia levado 14 minutos para rodar no dia anterior às 18h; como o cron chama o comando a cada 10 minutos, a execução seguinte começava antes da anterior terminar, e as duas pegavam os mesmos agendamentos (`contexto/slack/arquitetura.md:13-14`). Juliana Prado apontou a causa de fundo: "quando eu escrevi isso eram 3 clínicas e rodava em 20 segundos"; o envio era síncrono, uma conexão SMTP por e-mail, e o SMTP da VPS ficava lento à tarde (`contexto/slack/arquitetura.md:16`).
+Em 2020-02-11, a Clínica Movimento reclamou de pacientes recebendo o lembrete duas ou três vezes. Marcos Teixeira investigou: o comando `lembretes:enviar` havia levado 14 minutos para rodar no dia anterior às 18h; como o cron chama o comando a cada 10 minutos, a execução seguinte começava antes da anterior terminar, e as duas pegavam os mesmos agendamentos (`contexto/slack/arquitetura.md:13-14`). Juliana Prado apontou a causa de fundo: "quando eu escrevi isso eram 3 clínicas e rodava em 20 segundos"; o envio era síncrono, uma conexão SMTP por e-mail, e o SMTP da VPS ficava lento à tarde (`contexto/slack/arquitetura.md:15-16`).
 
 ## Opções consideradas
 
@@ -18,7 +18,7 @@ Em 2020-02-11, a Clínica Movimento reclamou de pacientes recebendo o lembrete d
 
 ## Decisão
 
-Mover o envio de lembretes para uma fila assíncrona no Redis, com um worker dedicado. O comando vira `lembretes:enfileirar`: apenas seleciona o que precisa sair e despacha um job por lembrete (`EnviarLembreteAgendamento`, na fila `notificacoes`, separada da `default` porque haveria outras coisas nela). Um lock no cache por agendamento evita despachar o mesmo lembrete duas vezes se o worker atrasar (`contexto/slack/arquitetura.md:31-34`).
+Mover o envio de lembretes para uma fila assíncrona no Redis, com um worker dedicado. O comando vira `lembretes:enfileirar`: apenas seleciona o que precisa sair e despacha um job por lembrete (`EnviarLembreteAgendamento`, na fila `notificacoes`, separada da `default` porque haveria outras coisas nela). Um lock no cache por agendamento evita despachar o mesmo lembrete duas vezes se o worker atrasar (`contexto/slack/arquitetura.md:31-35`).
 
 ## Consequências
 
@@ -29,10 +29,10 @@ Mover o envio de lembretes para uma fila assíncrona no Redis, com um worker ded
 
 ### Negativas
 
-- Introduz uma peça de infraestrutura adicional (Redis + container de worker) que precisa ser operada e monitorada, e não existia antes.
+- Em 2024, com o provedor de SMS instável, o worker (timeout menor que o do job) matava o job antes do fim, ele voltava para a fila e às vezes o SMS já tinha saído, gerando lembretes presos e repetidos; corrigido com ajuste de timeout e tentativas (`contexto/slack/arquitetura.md:162-165`).
 
 ## Evidências
 
 - Commits: `e4cf1d5` — redis e worker no docker-compose; `2fb26b9` — job de envio do lembrete; `d79772d` — lembretes:enviar vira lembretes:enfileirar; `6252025` — tabela de failed jobs; `8142e75` — evita lembrete duplicado na fila
 - Arquivos: `app/Jobs/EnviarLembreteAgendamento.php`, `app/Console/Commands/EnfileirarLembretes.php`
-- Rastros: `contexto/slack/arquitetura.md:12-34` (discussão completa), `:43-44` (resultado)
+- Rastros: `contexto/slack/arquitetura.md:12-35` (discussão completa), `:43-44` (resultado), `:162-165` (incidente de 2024)

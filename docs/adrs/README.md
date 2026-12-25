@@ -19,22 +19,21 @@ Porta de entrada para as decisões arquiteturais da Horalis, reconstruídas a pa
 | ADR-011 | Anexos no S3 com URL pré-assinada | Accepted | 2021-08-10 | [ADR-011](./ADR-011-anexos-no-s3.md) |
 | ADR-012 | Criptografia de campo em CPF e notas clínicas | Accepted | 2022-05-10 | [ADR-012](./ADR-012-criptografia-de-campo-cpf-notas-clinicas.md) |
 | ADR-013 | Schema único com `tenant_id` e escopo global na aplicação | Accepted | 2022-06-28 | [ADR-013](./ADR-013-schema-unico-com-tenant-id.md) |
-| ADR-014 | Não adotar Scout/Meilisearch na busca de pacientes | Rejected | 2023-06-06 | [ADR-014](./ADR-014-rejeicao-de-busca-com-meilisearch.md) |
-| ADR-015 | WhatsApp Cloud API como canal principal, com fallback para SMS | Accepted | 2023-09-12 | [ADR-015](./ADR-015-whatsapp-como-canal-principal.md) |
-| ADR-016 | Remoção do canal de e-mail dos lembretes | Accepted | 2023-12-05 | [ADR-016](./ADR-016-remocao-do-canal-de-email.md) |
+| ADR-014 | WhatsApp Cloud API como canal principal, com fallback para SMS | Accepted | 2023-09-12 | [ADR-014](./ADR-014-whatsapp-como-canal-principal.md) |
+| ADR-015 | Remoção do canal de e-mail dos lembretes | Accepted | 2023-12-05 | [ADR-015](./ADR-015-remocao-do-canal-de-email.md) |
 
 ## Linha do tempo
 
 **2019**
 - 2019-04-02 — [ADR-001](./ADR-001-monolito-laravel-com-blade.md) — Monólito Laravel com Blade, sem front-end separado
 - 2019-05-08 — [ADR-002](./ADR-002-schema-por-clinica.md) — Isolamento por schema por clínica *(substituída por ADR-013 em 2022)*
-- 2019-06-04 — [ADR-003](./ADR-003-lembrete-por-email-sincrono.md) — Lembrete por e-mail síncrono *(substituída por ADR-016 em 2023; emendada por ADR-005 em 2020)*
+- 2019-06-04 — [ADR-003](./ADR-003-lembrete-por-email-sincrono.md) — Lembrete por e-mail síncrono *(substituída por ADR-015 em 2023; emendada por ADR-005 em 2020)*
 - 2019-06-07 — [ADR-004](./ADR-004-anexos-em-disco-local.md) — Anexos em disco local *(substituída por ADR-011 em 2021)*
 
 **2020**
 - 2020-02-12 — [ADR-005](./ADR-005-fila-redis-para-lembretes.md) — Lembretes em fila assíncrona no Redis
 - 2020-03-10 — [ADR-006](./ADR-006-abstracao-canal-lembrete.md) — Abstração `CanalLembrete`
-- 2020-03-10 — [ADR-007](./ADR-007-sms-via-twilio.md) — SMS via Twilio *(emendada por ADR-015 em 2023)*
+- 2020-03-10 — [ADR-007](./ADR-007-sms-via-twilio.md) — SMS via Twilio *(emendada por ADR-014 em 2023)*
 
 **2021**
 - 2021-02-17 — [ADR-008](./ADR-008-api-rest-versionada-na-url.md) — API REST versionada na URL
@@ -47,9 +46,8 @@ Porta de entrada para as decisões arquiteturais da Horalis, reconstruídas a pa
 - 2022-06-28 — [ADR-013](./ADR-013-schema-unico-com-tenant-id.md) — Schema único com `tenant_id` e escopo global
 
 **2023**
-- 2023-06-06 — [ADR-014](./ADR-014-rejeicao-de-busca-com-meilisearch.md) — Não adotar Scout/Meilisearch *(Rejected)*
-- 2023-09-12 — [ADR-015](./ADR-015-whatsapp-como-canal-principal.md) — WhatsApp Cloud API como canal principal
-- 2023-12-05 — [ADR-016](./ADR-016-remocao-do-canal-de-email.md) — Remoção do canal de e-mail
+- 2023-09-12 — [ADR-014](./ADR-014-whatsapp-como-canal-principal.md) — WhatsApp Cloud API como canal principal
+- 2023-12-05 — [ADR-015](./ADR-015-remocao-do-canal-de-email.md) — Remoção do canal de e-mail
 
 ```mermaid
 timeline
@@ -67,9 +65,8 @@ timeline
          : ADR-011 Anexos no S3
     2022 : ADR-012 Criptografia de CPF/notas
          : ADR-013 Schema único + tenant_id
-    2023 : ADR-014 Rejeita Scout/Meilisearch
-         : ADR-015 WhatsApp principal
-         : ADR-016 Remove canal de e-mail
+    2023 : ADR-014 WhatsApp principal
+         : ADR-015 Remove canal de e-mail
 ```
 
 ## Grafo de relações
@@ -91,20 +88,20 @@ graph LR
     ADR011["ADR-011 Anexos no S3"]
     ADR012["ADR-012 Criptografia de CPF/notas"]
     ADR013["ADR-013 Schema único + tenant_id"]
-    ADR015["ADR-015 WhatsApp principal"]
-    ADR016["ADR-016 Remove canal de e-mail"]
+    ADR014["ADR-014 WhatsApp principal"]
+    ADR015["ADR-015 Remove canal de e-mail"]
 
     ADR002 -->|superseded by| ADR013
-    ADR003 -->|superseded by| ADR016
+    ADR003 -->|superseded by| ADR015
     ADR003 -->|amended by| ADR005
     ADR004 -->|superseded by| ADR011
     ADR001 -->|relates to| ADR008
     ADR007 -->|depends on| ADR006
-    ADR007 -->|amended by| ADR015
+    ADR007 -->|amended by| ADR014
     ADR009 -->|depends on| ADR008
     ADR011 -->|depends on| ADR010
     ADR013 -->|depends on| ADR012
-    ADR015 -->|depends on| ADR006
+    ADR014 -->|depends on| ADR006
 ```
 
 ## Candidatos avaliados que não viraram ADR
@@ -123,8 +120,9 @@ Decisão aplicada: a regra dos 3 Es (estrutural, evidente, estável). Falhar em 
 | Lista de espera | Commits `7af58ab`, `9a2bd0e` | Falha em **estrutural** — funcionalidade de produto, não decisão de arquitetura |
 | Rota de health check | Commit `3f8c39d` | Falha em **estrutural** — endpoint operacional padrão, sem decisão de arquitetura por trás |
 | Remoção do mailhog do compose | Commit `9ca4b39` | Falha em **estrutural** — ajuste do ambiente de desenvolvimento, não do sistema em produção |
+| Busca de pacientes com Scout/Meilisearch (teste de 2023) | Commits `a08461f`, `0494bd3`, `8629f57`; reverts `a9de541`, `307e564`, `c99efbb`; `contexto/slack/geral.md:65-80` | Falha em **estável** — nasceu como teste de duas semanas e foi revertido 21 dias depois do primeiro commit. Falha em **estrutural** — os reverts devolveram o código ao estado anterior e nada dele existe no HEAD. É **evidente** (commits e Slack), mas isso não basta: foi um experimento temporário, não uma decisão de arquitetura |
 
-Candidatos adicionais considerados e descartados por falta de evidência do porquê (sem discussão registrada em nenhuma ata, e-mail ou canal de Slack exportado — apenas o fato de que aconteceram):
+Dois candidatos sem nenhuma discussão sobre o porquê nas fontes — o motivo do descarte está em cada linha:
 
 | Candidato | Evidência | Por que ficou de fora |
 |---|---|---|

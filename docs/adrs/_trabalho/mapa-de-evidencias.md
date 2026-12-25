@@ -4,7 +4,7 @@ Fonte única autorizada para as ADRs. Nenhuma ADR pode citar hash, caminho ou ra
 
 Convenção de rastro: `arquivo:linha` ou `arquivo:linhaA-linhaB`, contado na versão do rastro lida nesta investigação (os arquivos de `contexto/` e `docs/` não mudam de conteúdo, só poderiam mudar de posição se reformatados — não há indício disso).
 
-## Núcleo — vira ADR (16, ordem cronológica)
+## Núcleo — vira ADR (15, ordem cronológica)
 
 ### 1 — 2019-04-02 — Monólito PHP/Laravel com Blade, sem SPA
 - Commits: `c5c258b` (2019-04-01, projeto inicial laravel 5.8), `92b00f0` (2019-04-01, remove frontend do skeleton)
@@ -26,8 +26,8 @@ Convenção de rastro: `arquivo:linha` ou `arquivo:linhaA-linhaB`, contado na ve
 - Commits: `2187466` (2019-06-04, lembrete de consulta por email)
 - Caminhos: `docs/ARQUITETURA.md` (§Lembretes, linhas 47-51)
 - Rastro do porquê: `contexto/slack/arquitetura.md:7` (lembrete pronto), `:8` ("por enquanto síncrono mesmo, são 3 clínicas")
-- Status proposto: **Superseded** (por #16), **amended by** #5
-- Relações propostas: superseded by #16; amended by #5
+- Status proposto: **Superseded** (por #15), **amended by** #5
+- Relações propostas: superseded by #15; amended by #5
 - Lacunas: nenhuma
 
 ### 4 — 2019-06-07 — Anexos no disco local do servidor
@@ -51,7 +51,7 @@ Convenção de rastro: `arquivo:linha` ou `arquivo:linhaA-linhaB`, contado na ve
 - Caminhos: `app/Lembretes/CanalLembrete.php`
 - Rastro do porquê: `contexto/slack/arquitetura.md:56` (decisão da interface, antecipando WhatsApp futuro), `:57` (SMS como primeira implementação)
 - Status proposto: Accepted
-- Relações propostas: depends on nenhuma; #7, #15 depend on esta
+- Relações propostas: depends on nenhuma; #7, #14 depend on esta
 - Lacunas: nenhuma
 
 ### 7 — 2020-03-10 — SMS via Twilio como canal de lembrete
@@ -59,7 +59,7 @@ Convenção de rastro: `arquivo:linha` ou `arquivo:linhaA-linhaB`, contado na ve
 - Caminhos: `app/Lembretes/Canais/SmsTwilio.php`, `config/lembretes.php`
 - Rastro do porquê: `contexto/slack/arquitetura.md:46-47` (faltas em 22%, pesquisa com 6 clínicas), `:49-53` (paciente não lê e-mail; WhatsApp descartado por burocracia no momento; SMS por ser rápido de implementar), `:54` (provedor Twilio, API simples, número BR)
 - Status proposto: Accepted
-- Relações propostas: depends on #6; **amended by** #15
+- Relações propostas: depends on #6; **amended by** #14
 - Lacunas: nenhuma
 
 ### 8 — 2021-02-17 — API REST versionada na URL (`/api/v1`), dentro do monólito
@@ -111,15 +111,7 @@ Convenção de rastro: `arquivo:linha` ou `arquivo:linhaA-linhaB`, contado na ve
 - Relações propostas: supersedes #2; depends on #12 (condição explícita na ata)
 - Lacunas: nenhuma (divergência registrada, não é lacuna)
 
-### 14 — 2023-06-06 — Não adotar Scout/Meilisearch na busca de pacientes
-- Commits: `a08461f` (2023-05-16, poc scout), `8629f57` (2023-05-18, indexa pacientes), `c99efbb`/`307e564`/`a9de541` (2023-06-06, os três reverts)
-- Caminhos: `docker-compose.yml`
-- Rastro do porquê: `contexto/slack/geral.md:65-66` (reclamação de busca sem acento), `:70-72` (decisão de testar por 2 semanas), `:76-78` (resultado: não compensou — mais um serviço pra manter, ganho pequeno no volume atual), `:80` (revertido)
-- Status proposto: **Rejected**
-- Relações propostas: nenhuma
-- Lacunas: nenhuma
-
-### 15 — 2023-09-12 — WhatsApp Cloud API como canal principal, com fallback para SMS
+### 14 — 2023-09-12 — WhatsApp Cloud API como canal principal, com fallback para SMS
 - Commits: `174d1ba` (2023-09-05, canal de whatsapp pela cloud api), `e1dc55f` (2023-09-06, opt-in de whatsapp), `16d93d2` (2023-09-12, whatsapp principal com fallback)
 - Caminhos: `app/Lembretes/Canais/WhatsAppCloud.php`, `app/Lembretes/CanalComFallback.php`
 - Rastro do porquê: `contexto/slack/geral.md:85-87` (anúncio; opt-in `aceita_whatsapp`; piloto 40 clínicas, faltas de 18% para 11%), `:93-94` (pergunta sobre manter só SMS — respondida: SMS era o 18% do piloto, caro e menos lido), `:95-96` (pergunta sobre BSP vs Cloud API direta — BSPs descartados por custo extra e mais um intermediário com dado de paciente), `:97` (Cloud API direta escolhida — template aprovado + chamada HTTP)
@@ -127,7 +119,7 @@ Convenção de rastro: `arquivo:linha` ou `arquivo:linhaA-linhaB`, contado na ve
 - Relações propostas: amends #7; depends on #6
 - Lacunas: nenhuma
 
-### 16 — 2023-12-05 — Remoção do canal de e-mail dos lembretes
+### 15 — 2023-12-05 — Remoção do canal de e-mail dos lembretes
 - Commits: `5b4aca3` (2023-12-05, remove canal de e-mail dos lembretes), `9ca4b39` (2024-06-11, remove mailhog do compose)
 - Caminhos: `config/lembretes.php`
 - Rastro do porquê: **nenhum rastro menciona esta remoção** — nem Slack, nem ata, nem e-mail
@@ -161,6 +153,12 @@ Convenção de rastro: `arquivo:linha` ou `arquivo:linhaA-linhaB`, contado na ve
 - Rastro do porquê: nenhum
 - Observação: parece mais refactor de manutenção (DRY entre painel e API) do que decisão estrutural nova; limítrofe no critério "estrutural" — candidata provável a descarte na triagem, não a ADR
 
+### R5 — 2023-06-06 — Teste de Scout/Meilisearch na busca de pacientes
+- Commits: `a08461f` (2023-05-16, poc scout), `8629f57` (2023-05-18, indexa pacientes), `c99efbb`/`307e564`/`a9de541` (2023-06-06, os três reverts)
+- Caminhos: `docker-compose.yml`
+- Rastro do porquê: `contexto/slack/geral.md:65-66` (reclamação de busca sem acento), `:70-72` (decisão de testar por 2 semanas), `:76-78` (resultado: não compensou — mais um serviço pra manter, ganho pequeno no volume atual), `:80` (revertido)
+- Observação: experimento temporário revertido, não é decisão de arquitetura; estava no núcleo como ADR `Rejected` e saiu após a correção do professor
+
 ---
 
-**Contagem:** 16 núcleo + 4 reserva = 20 candidatos, atendendo ao mínimo de 20 exigido pelo critério de conclusão da Tarefa 2.
+**Contagem:** 15 núcleo + 5 reserva = 20 candidatos, atendendo ao mínimo de 20 exigido pelo critério de conclusão da Tarefa 2.

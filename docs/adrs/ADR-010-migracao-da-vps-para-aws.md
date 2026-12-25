@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Data:** 2021-06-07
-- **Decisores:** Rafael Lima (único nome que aparece nas fontes; nenhuma outra pessoa é citada na decisão ou na execução da migração)
+- **Decisores:** Rafael Lima (anuncia a migração concluída; as fontes não dizem quem a decidiu. Thiago Fonseca é autor de `cad4e26` e `d93c79b`)
 
 ## Contexto e problema
 
@@ -12,22 +12,21 @@ Até este ponto, a Horalis rodava em uma única VPS: nginx, PHP-FPM, Postgres e 
 
 As fontes não registram nenhuma discussão prévia sobre essa migração — apenas o anúncio de que ela já havia terminado.
 
-**Needs Input:** as fontes não registram o motivo da saída da VPS nem as alternativas avaliadas; a discussão provavelmente ocorreu em call ou DM, dos canais de comunicação que o `contexto/LEIA-ME.md` avisa que se perderam (`contexto/LEIA-ME.md:13`).
+**Needs Input:** as fontes não registram o motivo da saída da VPS nem as alternativas avaliadas; a discussão pode ter ocorrido em call ou DM, que o `contexto/LEIA-ME.md` avisa não estarem no material (`contexto/LEIA-ME.md:13`).
 
 ## Decisão
 
-Migrar a infraestrutura da VPS única para a AWS: banco de dados em RDS (Postgres gerenciado), Redis em ElastiCache, aplicação e worker rodando em contêineres na AWS.
+Migrar a infraestrutura da VPS única para a AWS: banco de dados em RDS (Postgres gerenciado), Redis em ElastiCache, aplicação e worker rodando na AWS (`contexto/slack/arquitetura.md:105`).
 
 ## Consequências
 
 ### Positivas
 
-- Infraestrutura gerenciada (RDS, ElastiCache) reduz a carga operacional de administrar banco e cache manualmente.
-- Abriu caminho para rodar múltiplas instâncias da aplicação atrás de um balanceador, o que de fato ocorreu logo em seguida.
+- Permitiu rodar uma segunda instância da aplicação atrás de um balanceador, cerca de dois meses depois (`contexto/slack/arquitetura.md:113`).
 
 ### Negativas
 
-- A introdução de múltiplas instâncias expôs, por teste direto em produção, duas falhas de design que dependiam de estado local do servidor (sessão em arquivo e anexos em disco) — problemas só descobertos quando uma segunda instância foi de fato testada (ver [ADR-011](./ADR-011-anexos-no-s3.md)).
+- A introdução de múltiplas instâncias expôs em produção duas falhas de design que dependiam de estado local do servidor (sessão em arquivo e anexos em disco) — problemas só descobertos quando a segunda instância entrou no ar (ver [ADR-011](./ADR-011-anexos-no-s3.md)).
 
 ## Evidências
 

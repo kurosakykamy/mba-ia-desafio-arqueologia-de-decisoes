@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Data:** 2020-03-10
 - **Decisores:** Rafael Lima, Helena Duarte, Juliana Prado, Marcos Teixeira
-- **Relações:** depends on [ADR-006](./ADR-006-abstracao-canal-lembrete.md); amended by [ADR-015](./ADR-015-whatsapp-como-canal-principal.md)
+- **Relações:** depends on [ADR-006](./ADR-006-abstracao-canal-lembrete.md); amended by [ADR-014](./ADR-014-whatsapp-como-canal-principal.md)
 
 ## Contexto e problema
 
@@ -27,7 +27,7 @@ Adotar SMS via Twilio como canal de lembrete, implementado como uma das implemen
 
 ### Negativas
 
-- Custo por mensagem enviada — mais tarde confirmado como o motivo de o SMS perder o papel de canal principal: "o SMS é o 18% do piloto [de WhatsApp]. é caro por mensagem e paciente lê muito menos que whatsapp" (`contexto/slack/geral.md:94`, ver [ADR-015](./ADR-015-whatsapp-como-canal-principal.md)).
+- Custo por mensagem enviada — mais tarde confirmado como o motivo de o SMS perder o papel de canal principal: "o SMS é o 18% do piloto [de WhatsApp]. é caro por mensagem e paciente lê muito menos que whatsapp" (`contexto/slack/geral.md:94`, ver [ADR-014](./ADR-014-whatsapp-como-canal-principal.md)).
 
 ## Evidências
 

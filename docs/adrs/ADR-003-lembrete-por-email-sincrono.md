@@ -3,7 +3,7 @@
 - **Status:** Superseded
 - **Data:** 2019-06-04
 - **Decisores:** Juliana Prado, Rafael Lima
-- **Relações:** superseded by [ADR-016](./ADR-016-remocao-do-canal-de-email.md); amended by [ADR-005](./ADR-005-fila-redis-para-lembretes.md)
+- **Relações:** superseded by [ADR-015](./ADR-015-remocao-do-canal-de-email.md); amended by [ADR-005](./ADR-005-fila-redis-para-lembretes.md)
 
 ## Contexto e problema
 
@@ -28,7 +28,7 @@ Um comando agendado no cron, rodando a cada 10 minutos, percorre os agendamentos
 ### Negativas
 
 - Não escala: por volta de 2020, com mais clínicas, o tempo de execução do comando passou a ultrapassar o intervalo de 10 minutos entre execuções do cron, causando lembretes duplicados e atrasados — o problema que motiva [ADR-005](./ADR-005-fila-redis-para-lembretes.md).
-- O canal único (e-mail) foi substituído por completo em [ADR-016](./ADR-016-remocao-do-canal-de-email.md).
+- O canal único (e-mail) foi substituído por completo em [ADR-015](./ADR-015-remocao-do-canal-de-email.md).
 
 ## Evidências
 
